@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Bio link content lives in src/data/profile.ts and src/data/content.ts (copied from "Remix of link-bio"); components read it, never hard-code. Why: one place to edit info.
+- Visual identity follows GitDiagram's "E6" look (e6-* utilities and --e6-* tokens in src/styles.css). Why: user asked for the same design.

@@ -154,3 +154,71 @@
     color: var(--color-foreground);
   }
 }
+
+/* ───── GitDiagram "E6" identity: lavender slab, raised keys, Archivo + Martian Mono ───── */
+@theme inline {
+  --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Martian Mono", ui-monospace, monospace;
+  --color-e6-table: var(--e6-table);
+  --color-e6-ink: var(--e6-ink);
+  --color-e6-ink-2: var(--e6-ink-2);
+  --color-e6-muted: var(--e6-muted);
+  --color-e6-accent: var(--e6-accent);
+  --color-e6-led: var(--e6-led-on);
+}
+:root {
+  --e6-table: oklch(0.88 0.06 305);
+  --e6-slab: oklch(0.94 0.035 305);
+  --e6-slab-hi: oklch(0.965 0.02 305);
+  --e6-slab-lo: oklch(0.925 0.04 305);
+  --e6-slab-side: oklch(0.83 0.055 305);
+  --e6-pocket: oklch(0.91 0.04 305);
+  --e6-tile-top: oklch(0.99 0.006 305);
+  --e6-tile-bot: oklch(0.95 0.02 305);
+  --e6-ink: oklch(0.18 0.03 305);
+  --e6-ink-2: oklch(0.38 0.04 305);
+  --e6-muted: oklch(0.55 0.05 305);
+  --e6-edge: oklch(0.3 0.12 300 / 14%);
+  --e6-shade: oklch(0.25 0.12 300);
+  --e6-lip: oklch(1 0 0 / 95%);
+  --e6-key: oklch(0.72 0.18 305);
+  --e6-key-top: oklch(0.8 0.12 305);
+  --e6-key-ink: oklch(0.15 0.04 305);
+  --e6-key-rim: oklch(0.42 0.2 295 / 42%);
+  --e6-key-side: oklch(0.63 0.19 300);
+  --e6-accent: oklch(0.5 0.24 305);
+  --e6-led-on: oklch(0.63 0.25 305);
+}
+body { background-color: var(--e6-table); color: var(--e6-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+::selection { background: color-mix(in oklab, var(--e6-key) 45%, transparent); }
+
+@utility e6-slab {
+  position: relative; border-radius: 30px;
+  background: radial-gradient(900px 500px at 22% 0%, var(--e6-slab-hi), transparent 70%), linear-gradient(180deg, var(--e6-slab), var(--e6-slab-lo));
+  box-shadow: inset 0 1px 0 var(--e6-lip), 0 0 0 1px var(--e6-edge), 0 6px 0 0 var(--e6-slab-side), 0 6px 0 1px var(--e6-edge),
+    0 12px 16px -4px color-mix(in oklab, var(--e6-shade) 16%, transparent), 0 28px 60px -18px color-mix(in oklab, var(--e6-shade) 30%, transparent);
+}
+@utility e6-pocket {
+  border-radius: 20px; background: var(--e6-pocket);
+  box-shadow: inset 1.5px 6px 12px -4px color-mix(in oklab, var(--e6-shade) 14%, transparent), inset 0 0 0 1px color-mix(in oklab, var(--e6-shade) 7%, transparent), 0 1px 0 var(--e6-lip);
+}
+@utility e6-card {
+  border-radius: 14px; color: var(--e6-ink);
+  background: linear-gradient(180deg, var(--e6-tile-top), var(--e6-tile-bot));
+  box-shadow: inset 0 1px 0 var(--e6-lip), 0 0 0 1px var(--e6-edge), 0 2.5px 0 0 color-mix(in oklab, var(--e6-tile-bot), var(--e6-shade) 13%),
+    0 2.5px 0 1px var(--e6-edge), 0 12px 20px -8px color-mix(in oklab, var(--e6-shade) 16%, transparent);
+  transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 140ms;
+  &:active { transform: translateY(2px); box-shadow: inset 0 1px 0 var(--e6-lip), 0 0 0 1px var(--e6-edge), 0 0.5px 0 1px var(--e6-edge); }
+}
+@utility e6-key {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; border-radius: 12px; font-weight: 650;
+  font-variation-settings: "wdth" 106; color: var(--e6-key-ink);
+  background: linear-gradient(180deg, var(--e6-key-top), var(--e6-key) 72%);
+  box-shadow: inset 0 1px 0 oklch(1 0 0 / 60%), 0 0 0 1px var(--e6-key-rim), 0 3px 0 0 var(--e6-key-side), 0 3px 0 1px var(--e6-key-rim),
+    0 8px 14px -4px color-mix(in oklab, var(--e6-key-side) 42%, transparent);
+  transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 140ms;
+  &:active { transform: translateY(2.5px); box-shadow: 0 0 0 1px var(--e6-key-rim), 0 0.5px 0 1px var(--e6-key-rim); }
+}
+@utility e6-kicker {
+  font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--e6-muted);
+}
