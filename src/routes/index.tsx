@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { BioLink } from "@/components/bio-link";
+import { LinksHome } from "@/components/links/links-home";
 import { profile } from "@/data/profile";
 
 const title = `Les liens de ${profile.fullName}`;
@@ -13,5 +13,5 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "profile" }, { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: BioLink,
+  component: LinksHome,
 });
