@@ -1,13 +1,11 @@
 import { useEffect, useState } from "react";
 import { content } from "@/data/content";
-import { getChessRatings } from "@/lib/chess-stats.functions";
 import { translate, type Language } from "./site-data";
 
 export function useSite() {
   const [language, setLanguage] = useState<Language>("fr");
   const [time, setTime] = useState("--:--");
   const [date, setDate] = useState("Douala");
-  const [ratings, setRatings] = useState<{ mode: string; rating: number }[]>([]);
 
   useEffect(() => {
     const query = new URLSearchParams(location.search).get("lang");
@@ -63,20 +61,6 @@ export function useSite() {
     };
   }, [language]);
 
-  useEffect(() => {
-    let active = true;
-    getChessRatings()
-      .then((result) => {
-        if (active) setRatings(result);
-      })
-      .catch(() => {
-        // L'invitation reste affichée si les statistiques publiques sont indisponibles.
-      });
-    return () => {
-      active = false;
-    };
-  }, []);
-
   function changeLanguage(next: Language) {
     setLanguage(next);
     const url = new URL(location.href);
@@ -84,5 +68,5 @@ export function useSite() {
     history.replaceState(history.state, "", url);
   }
 
-  return { language, changeLanguage, time, date, ratings };
+  return { language, changeLanguage, time, date };
 }

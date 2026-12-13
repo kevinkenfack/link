@@ -41,8 +41,7 @@ function PrivacyPage() {
           </p>
           <p>
             L’accueil charge ma photo depuis GitHub, qui reçoit les informations techniques
-            nécessaires à la requête, notamment votre adresse IP. Les statistiques publiques
-            d’échecs sont récupérées par ce site auprès de Chess.com. Les liens vers mes projets et
+            nécessaires à la requête, notamment votre adresse IP. Les liens vers mes projets et
             réseaux ouvrent des sites externes, soumis à leurs propres règles de confidentialité.
           </p>
           <h2>Statistiques de visite</h2>
@@ -102,8 +101,8 @@ function PrivacyPage() {
           </p>
           <p>
             The home page loads my photo from GitHub, which receives technical request information,
-            including your IP address. Public chess statistics are retrieved from Chess.com by this
-            site. External projects and social sites have their own privacy policies.
+            including your IP address. External projects and social sites have their own privacy
+            policies.
           </p>
           <h2>Visitor statistics</h2>
           <p>

@@ -1,11 +1,10 @@
 import { useState, type MouseEvent } from "react";
 import { Link } from "@tanstack/react-router";
-import { Drawer, DrawerContent, DrawerDescription, DrawerTitle } from "@/components/ui/drawer";
 import { content } from "@/data/content";
 import { profile } from "@/data/profile";
 import { DetailsDrawer } from "./details-drawer";
-import { SocialDock } from "./social-dock";
-import { apps, collaborations, groupedCollaborations, translate, type Language } from "./site-data";
+import { NetworksPanel } from "./networks";
+import { apps, collaborations, translate, type Language } from "./site-data";
 import { useSite } from "./use-site";
 
 type Tile = {
@@ -50,15 +49,12 @@ function AppTile({
 }
 
 export function LinksHome() {
-  const { language, changeLanguage, time, date, ratings } = useSite();
+  const { language, changeLanguage, time, date } = useSite();
   const [sheetKey, setSheetKey] = useState<string | null>(null);
   const [sheetOpen, setSheetOpen] = useState(false);
-  const [folderOpen, setFolderOpen] = useState(false);
   const [returnFocus, setReturnFocus] = useState<HTMLElement | null>(null);
   const t = (key: string, variables?: Record<string, string>) =>
     translate(language, key, variables);
-  const folderItems = groupedCollaborations();
-  const homeCollab = collaborations.find((item) => item.home);
 
   function open(key: string, event: MouseEvent<HTMLAnchorElement>) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
@@ -66,7 +62,6 @@ export function LinksHome() {
     }
     event.preventDefault();
     setReturnFocus(event.currentTarget);
-    setFolderOpen(false);
     setSheetKey(key);
     setSheetOpen(true);
   }
@@ -77,28 +72,33 @@ export function LinksHome() {
       ? [{ id, name: item.name, icon: item.icon, href: item.links[0]?.url ?? "#", sheet: id }]
       : [];
   });
-  if (homeCollab) {
-    appTiles.push({
-      id: homeCollab.id,
-      name: homeCollab.name,
-      icon: homeCollab.icon,
-      href: homeCollab.links[0]?.url ?? "#",
-      sheet: `collab:${homeCollab.id}`,
-      sponsored: true,
-    });
-  }
 
-  const afterChess: Tile[] = [
-    ...(profile.portfolio
-      ? [
-          {
-            id: "portfolio",
-            name: "Portfolio",
-            icon: "assets/img/apps/portfolio.svg",
-            href: profile.portfolio,
-          },
-        ]
-      : []),
+  // Chaque collab a sa tuile directe sur l'accueil, comme une app : plus de dossier « Collabs ».
+  appTiles.push(
+    ...collaborations
+      .filter((collab) => collab.links[0]?.url)
+      .map((collab) => ({
+        id: collab.id,
+        name: collab.name,
+        icon: collab.icon,
+        href: collab.links[0]?.url ?? "#",
+        sheet: `collab:${collab.id}`,
+        sponsored: true,
+      })),
+  );
+
+  const beforeNetworks: Tile[] = profile.portfolio
+    ? [
+        {
+          id: "portfolio",
+          name: "Portfolio",
+          icon: "assets/img/apps/portfolio.svg",
+          href: profile.portfolio,
+        },
+      ]
+    : [];
+
+  const afterNetworks: Tile[] = [
     {
       id: "github",
       name: "GitHub",
@@ -114,7 +114,6 @@ export function LinksHome() {
       label: t("contactLabel"),
     },
   ];
-  const nf = new Intl.NumberFormat(language === "fr" ? "fr-FR" : "en-US");
 
   return (
     <div className="e6-home-page">
@@ -168,57 +167,15 @@ export function LinksHome() {
               <AppTile key={tile.id} tile={tile} onOpen={open} language={language} />
             ))}
 
-            <a
-              className="e6-chess e6-card"
-              draggable={false}
-              href={content.chess.profile}
-              aria-label={t("chessLabel")}
-              target="_blank"
-              rel="noopener"
-            >
-              <span className="e6-chess-heading">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M8 16l-1 4h10l-1-4" />
-                  <path d="M9 16h6v-2a4 4 0 0 0-1-3l-.5-3 1-1V5h-2v2h-2V5H9v2l1 1-.5 3a4 4 0 0 0-1 3v2z" />
-                </svg>
-                <span>
-                  <strong>{t("chessTitle")}</strong>
-                  <small>@{content.chess.username}</small>
-                </span>
-              </span>
-              <span className="e6-chess-stats">
-                {ratings.length ? (
-                  ratings.map((rating) => (
-                    <span className="e6-chess-stat" key={rating.mode}>
-                      <strong>{nf.format(rating.rating)}</strong>
-                      <span>{t(`chess_${rating.mode}`)}</span>
-                    </span>
-                  ))
-                ) : (
-                  <span className="e6-chess-invite">{t("chessInvite")}</span>
-                )}
-              </span>
-            </a>
-
-            {afterChess.map((tile) => (
+            {beforeNetworks.map((tile) => (
               <AppTile key={tile.id} tile={tile} onOpen={open} language={language} />
             ))}
 
-            {folderItems.length > 0 && (
-              <button
-                type="button"
-                className="e6-app"
-                aria-label={t("collabsLabel")}
-                onClick={() => setFolderOpen(true)}
-              >
-                <span className="e6-app-icon e6-folder-icon e6-pocket">
-                  {folderItems.slice(0, 9).map((collab) => (
-                    <img key={collab.id} src={`/${collab.icon}`} alt="" width="20" height="20" />
-                  ))}
-                </span>
-                <span className="e6-app-label">{t("collabs")}</span>
-              </button>
-            )}
+            <NetworksPanel language={language} />
+
+            {afterNetworks.map((tile) => (
+              <AppTile key={tile.id} tile={tile} onOpen={open} language={language} />
+            ))}
           </div>
         </main>
 
@@ -230,35 +187,6 @@ export function LinksHome() {
           <a href={`mailto:${profile.email}`}>{profile.email}</a>
         </footer>
       </div>
-
-      <SocialDock language={language} />
-
-      <Drawer open={folderOpen} onOpenChange={setFolderOpen} direction="bottom">
-        <DrawerContent className="e6-drawer">
-          <div className="e6-drawer-scroll">
-            <div className="e6-sheet-grip" aria-hidden="true" />
-            <DrawerTitle className="e6-folder-title">{t("collabs")}</DrawerTitle>
-            <DrawerDescription className="sr-only">{t("collabsLabel")}</DrawerDescription>
-            <div className="e6-folder-grid">
-              {folderItems.map((collab) => (
-                <AppTile
-                  key={collab.id}
-                  tile={{
-                    id: collab.id,
-                    name: collab.name,
-                    icon: collab.icon,
-                    href: collab.links[0]?.url ?? "#",
-                    sheet: `collab:${collab.id}`,
-                    sponsored: true,
-                  }}
-                  onOpen={open}
-                  language={language}
-                />
-              ))}
-            </div>
-          </div>
-        </DrawerContent>
-      </Drawer>
 
       <DetailsDrawer
         sheetKey={sheetKey}

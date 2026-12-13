@@ -18,9 +18,7 @@ describe("fiche contact", () => {
         url: "https://github.com/kevinkenfack",
       },
     ]);
-    expect(card).toContain(
-      "X-SOCIALPROFILE;type=github:https://github.com/kevinkenfack",
-    );
+    expect(card).toContain("X-SOCIALPROFILE;type=github:https://github.com/kevinkenfack");
     expect(card).not.toMatch(/tiktok|youtube/i);
   });
 
@@ -36,13 +34,9 @@ describe("fiche contact", () => {
     expect(card).toContain(
       "X-SOCIALPROFILE;type=linkedin:https://linkedin.com/in/joelkevinkenfack",
     );
-    expect(card).toContain(
-      "X-SOCIALPROFILE;type=instagram:https://instagram.com/kevinkenfackjoel",
-    );
+    expect(card).toContain("X-SOCIALPROFILE;type=instagram:https://instagram.com/kevinkenfackjoel");
     expect(card).toContain("X-SOCIALPROFILE;type=x:https://x.com/thekenfack");
-    expect(card).toContain(
-      "X-SOCIALPROFILE;type=threads:https://threads.net/@kevinkenfack",
-    );
+    expect(card).toContain("X-SOCIALPROFILE;type=threads:https://threads.net/@kevinkenfack");
   });
 
   it("omet le site lorsqu’aucune adresse n’est renseignée", () => {

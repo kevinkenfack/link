@@ -280,7 +280,7 @@ body {
 .e6-home-page {
   --e6-icon: clamp(54px, 16vw, 66px);
   min-height: 100dvh;
-  padding: max(14px, env(safe-area-inset-top)) 12px calc(112px + env(safe-area-inset-bottom));
+  padding: max(14px, env(safe-area-inset-top)) 12px calc(28px + env(safe-area-inset-bottom));
   overflow-x: hidden;
 }
 .e6-screen {
@@ -451,102 +451,39 @@ body {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.e6-folder-icon {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  place-content: center;
-  gap: 4px;
-  padding: 12px;
-}
-.e6-folder-icon img {
-  width: 100%;
-  height: auto;
-  border-radius: 4px;
-}
-.e6-chess {
+.e6-networks {
   grid-column: span 2;
   grid-row: span 2;
   min-height: calc(var(--e6-icon) * 2 + 36px);
-  padding: 14px;
+  padding: 14px 14px 16px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 16px;
-  overflow: hidden;
-  border-radius: 20px;
-  background-color: var(--e6-pocket);
-  background-image:
-    linear-gradient(
-      45deg,
-      color-mix(in oklab, var(--e6-key) 18%, transparent) 25%,
-      transparent 25%,
-      transparent 75%,
-      color-mix(in oklab, var(--e6-key) 18%, transparent) 75%
-    ),
-    linear-gradient(
-      45deg,
-      color-mix(in oklab, var(--e6-key) 18%, transparent) 25%,
-      transparent 25%,
-      transparent 75%,
-      color-mix(in oklab, var(--e6-key) 18%, transparent) 75%
-    );
-  background-position:
-    0 0,
-    14px 14px;
-  background-size: 28px 28px;
+  gap: 12px;
 }
-.e6-chess-heading {
-  display: flex;
-  align-items: center;
+.e6-networks-grid {
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
+  list-style: none;
 }
-.e6-chess-heading svg {
-  width: 30px;
-  height: 30px;
-  fill: none;
-  stroke: var(--e6-accent);
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.e6-chess-heading span {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-.e6-chess-heading strong {
-  font-size: 14px;
-  font-weight: 700;
-}
-.e6-chess-heading small {
-  color: var(--e6-muted);
-  font-family: var(--font-mono);
-  font-size: 9px;
-}
-.e6-chess-stats {
-  min-height: 38px;
-  display: flex;
-  align-items: flex-end;
-  gap: 16px;
-}
-.e6-chess-stat {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-.e6-chess-stat strong {
-  font-size: 20px;
-  font-variation-settings: "wdth" 80;
-  font-variant-numeric: tabular-nums;
-}
-.e6-chess-stat span,
-.e6-chess-invite {
+.e6-network {
+  width: 100%;
+  height: 100%;
+  min-height: 52px;
+  display: grid;
+  place-items: center;
   color: var(--e6-ink-2);
-  font-size: 11px;
 }
-.e6-chess-invite {
-  font-size: 13px;
-  font-weight: 600;
+.e6-network:hover {
+  color: var(--e6-accent);
+}
+.e6-network svg {
+  width: 26px;
+  height: 26px;
+  fill: currentColor;
 }
 .e6-footer {
   margin-top: 30px;
@@ -564,44 +501,6 @@ body {
 .e6-footer a:hover {
   color: var(--e6-accent);
 }
-.e6-social-dock {
-  position: fixed;
-  z-index: 20;
-  left: 50%;
-  bottom: max(14px, env(safe-area-inset-bottom));
-  width: min(calc(100% - 32px), 370px);
-  padding: 10px 12px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-radius: 26px;
-  transform: translateX(-50%);
-}
-.e6-social-link {
-  width: 46px;
-  height: 46px;
-  display: grid;
-  place-items: center;
-  border-radius: 14px;
-  color: var(--e6-ink-2);
-  transition:
-    color 150ms,
-    background-color 150ms,
-    transform 150ms;
-}
-.e6-social-link:hover {
-  color: var(--e6-accent);
-  background: var(--e6-pocket);
-}
-.e6-social-link:active {
-  transform: translateY(2px) scale(0.94);
-}
-.e6-social-link svg {
-  width: 23px;
-  height: 23px;
-  fill: currentColor;
-}
-
 /* Tiroirs Vaul */
 .e6-drawer-overlay {
   background: color-mix(in oklab, var(--e6-shade) 32%, transparent);
@@ -749,19 +648,6 @@ body {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.e6-folder-title {
-  margin: 14px 0 20px;
-  color: var(--e6-ink);
-  font-size: 26px;
-  text-align: center;
-}
-.e6-folder-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px 8px;
-  padding: 8px 0 12px;
-}
-
 /* Page légale */
 .e6-legal-wrap {
   min-height: 100dvh;
@@ -867,11 +753,6 @@ body {
     grid-column: 1 / -1;
     margin-top: 16px;
   }
-  .e6-social-dock {
-    left: calc(50% + 225px);
-    width: 350px;
-    transform: none;
-  }
 }
 @media (max-width: 374px) {
   .e6-screen {
@@ -883,14 +764,6 @@ body {
   .e6-board {
     column-gap: 5px;
   }
-  .e6-social-dock {
-    width: calc(100% - 24px);
-    padding-inline: 8px;
-  }
-  .e6-social-link {
-    width: 42px;
-    height: 44px;
-  }
   .e6-drawer-scroll {
     padding-inline: 16px;
   }
@@ -900,8 +773,7 @@ body {
 }
 @media (prefers-reduced-motion: reduce) {
   .e6-home-page *,
-  .e6-drawer *,
-  .e6-social-dock * {
+  .e6-drawer * {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;

@@ -1,5 +1,5 @@
 import { content } from "@/data/content";
-import { profile } from "@/data/profile";
+import { activeSocials, profile } from "@/data/profile";
 
 export type Language = "fr" | "en";
 export type Localized = string | Record<Language, string>;
@@ -20,30 +20,29 @@ export type SiteItem = {
   code?: string;
   links: SiteLink[];
 };
-export type Collab = SiteItem & { id: string; home?: boolean };
+export type Collab = SiteItem & { id: string };
 
 export const apps: Record<string, SiteItem> = content.apps;
 export const collaborations: Collab[] = content.collabs;
 
+// GitHub a déjà son logo en haut de l'écran et sa tuile sur la grille : il ne repasse pas dans le bloc réseaux.
+export const networks = activeSocials.filter((social) => social.network !== "github");
+
 export function localize(value: Localized | undefined, language: Language): string {
-  const text = typeof value === "string" ? value : value?.[language] ?? "";
+  const text = typeof value === "string" ? value : (value?.[language] ?? "");
   return language === "fr"
     ? text.replace(/ ([:;!?»])/g, "\u202f$1").replace(/« /g, "«\u202f")
     : text;
 }
 
-export function translate(
-  language: Language,
-  key: string,
-  variables: Record<string, string> = {},
-) {
+export function translate(language: Language, key: string, variables: Record<string, string> = {}) {
   const dictionary: Record<string, string> = content.i18n[language];
   let text =
     key === "name"
       ? profile.fullName
       : key === "bio"
         ? profile.bio[language]
-        : dictionary[key] ?? key;
+        : (dictionary[key] ?? key);
   variables = { fullName: profile.fullName, city: profile.city, ...variables };
   for (const [name, value] of Object.entries(variables)) {
     text = text.replace(`{${name}}`, value);
@@ -75,10 +74,7 @@ export function getSheetItem(key: string | null, language: Language): SiteItem |
         {
           url: `tel:${profile.phone}`,
           label: translate(language, "contactCall"),
-          detail: profile.phone.replace(
-            /^(\+237)(\d{3})(\d{3})(\d{3})$/,
-            "$1 $2 $3 $4",
-          ),
+          detail: profile.phone.replace(/^(\+237)(\d{3})(\d{3})(\d{3})$/, "$1 $2 $3 $4"),
           sameTab: true,
         },
         ...(profile.portfolio
@@ -96,8 +92,4 @@ export function getSheetItem(key: string | null, language: Language): SiteItem |
   return key.startsWith("collab:")
     ? (collaborations.find((c) => c.id === key.slice(7)) ?? null)
     : (apps[key] ?? null);
-}
-
-export function groupedCollaborations(items: Collab[] = collaborations) {
-  return items.filter((item) => !item.home && item.links[0]?.url);
 }
