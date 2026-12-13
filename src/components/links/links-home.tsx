@@ -5,6 +5,7 @@ import { profile } from "@/data/profile";
 import { DetailsDrawer } from "./details-drawer";
 import { NetworksPanel } from "./networks";
 import { apps, collaborations, translate, type Language } from "./site-data";
+import { ThemeToggle } from "./theme";
 import { useSite } from "./use-site";
 
 type Tile = {
@@ -130,19 +131,22 @@ export function LinksHome() {
               <path d="M6,0H40A66,66 0 0 1 106,66V526A6,6 0 0 1 100,532H66A66,66 0 0 1 0,466V6A6,6 0 0 1 6,0ZM137,228H171A66,66 0 0 1 237,294V526A6,6 0 0 1 231,532H197A66,66 0 0 1 131,466V234A6,6 0 0 1 137,228ZM268,228H302A66,66 0 0 1 368,294V526A6,6 0 0 1 362,532H328A66,66 0 0 1 262,466V234A6,6 0 0 1 268,228Z" />
             </svg>
           </a>
-          <div className="e6-language e6-pocket" role="group" aria-label={t("langLabel")}>
-            {(["fr", "en"] as const).map((locale) => (
-              <button
-                key={locale}
-                type="button"
-                lang={locale}
-                aria-label={locale === "fr" ? "Français" : "English"}
-                aria-pressed={language === locale}
-                onClick={() => changeLanguage(locale)}
-              >
-                {locale.toUpperCase()}
-              </button>
-            ))}
+          <div className="e6-status-controls">
+            <ThemeToggle language={language} />
+            <div className="e6-language e6-pocket" role="group" aria-label={t("langLabel")}>
+              {(["fr", "en"] as const).map((locale) => (
+                <button
+                  key={locale}
+                  type="button"
+                  lang={locale}
+                  aria-label={locale === "fr" ? "Français" : "English"}
+                  aria-pressed={language === locale}
+                  onClick={() => changeLanguage(locale)}
+                >
+                  {locale.toUpperCase()}
+                </button>
+              ))}
+            </div>
           </div>
         </header>
 

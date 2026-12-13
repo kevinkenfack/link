@@ -31,3 +31,6 @@ use the editor.
 
 - Bio link content lives in src/data/profile.ts and src/data/content.ts (copied from "Remix of link-bio"); components read it, never hard-code. Why: one place to edit info.
 - Visual identity follows GitDiagram's "E6" look (e6-* utilities and --e6-* tokens in src/styles.css). Why: user asked for the same design.
+
+- Appearance is managed by ThemeProvider at the root; initialize from system preference before hydration, with manual overrides for the current visit only. Why: consistent themes across navigation without storing visitor data.
+- ThemeToggle uses the supplied SVG as editable inline source with currentColor; E6 dark colors mirror GitDiagram in OKLCH. Why: exact palette and state-dependent icon orientation without an icon dependency.
