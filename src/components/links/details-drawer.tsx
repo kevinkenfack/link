@@ -1,17 +1,13 @@
 import { useEffect, useRef, useState } from "react";
+import { Button } from "@/components/ui/button";
 import {
   Drawer,
+  DrawerClose,
   DrawerContent,
   DrawerDescription,
   DrawerTitle,
 } from "@/components/ui/drawer";
-import {
-  getSheetItem,
-  localize,
-  translate,
-  type Language,
-  type SiteLink,
-} from "./site-data";
+import { getSheetItem, localize, translate, type Language, type SiteLink } from "./site-data";
 
 function DetailLink({
   link,
@@ -40,22 +36,29 @@ function DetailLink({
 
   return (
     <li>
-      <a
-        href={link.url}
-        target={link.sameTab ? undefined : "_blank"}
-        rel={sponsored ? "noopener sponsored" : "noopener"}
-        className="e6-sheet-link e6-card"
-        onClick={() => {
-          if (link.done) {
-            setSaved(true);
-            if (timer.current) clearTimeout(timer.current);
-            timer.current = setTimeout(() => setSaved(false), 2600);
-          }
-        }}
-      >
-        <span>{saved ? link.done : link.label ? localize(link.label, language) : translate(language, `link_${link.kind}`)}</span>
-        <span>{localize(link.detail, language) || host}</span>
-      </a>
+      <Button asChild variant="outline" className="e6-sheet-link e6-card">
+        <a
+          href={link.url}
+          target={link.sameTab ? undefined : "_blank"}
+          rel={sponsored ? "noopener sponsored" : "noopener"}
+          onClick={() => {
+            if (link.done) {
+              setSaved(true);
+              if (timer.current) clearTimeout(timer.current);
+              timer.current = setTimeout(() => setSaved(false), 2600);
+            }
+          }}
+        >
+          <span>
+            {saved
+              ? link.done
+              : link.label
+                ? localize(link.label, language)
+                : translate(language, `link_${link.kind}`)}
+          </span>
+          <span>{localize(link.detail, language) || host}</span>
+        </a>
+      </Button>
     </li>
   );
 }
@@ -114,11 +117,22 @@ export function DetailsDrawer({
   }
 
   return (
-    <Drawer open={open} onOpenChange={onOpenChange} swipeDirection="down">
-      <DrawerContent className="e6-drawer" finalFocus={() => returnFocus ?? true}>
+    <Drawer
+      open={open}
+      onOpenChange={onOpenChange}
+      direction="bottom"
+      onAnimationEnd={(isOpen) => {
+        if (!isOpen) returnFocus?.focus();
+      }}
+    >
+      <DrawerContent className="e6-drawer">
         {item && (
           <div className="e6-drawer-scroll">
-            <div className="e6-sheet-grip" aria-hidden="true" />
+            <DrawerClose asChild>
+              <Button type="button" variant="secondary" size="sm" className="e6-sheet-close">
+                {t("close")}
+              </Button>
+            </DrawerClose>
             <div className="e6-sheet-head">
               <span className="e6-sheet-icon e6-pocket">
                 <img src={`/${item.icon}`} alt="" width="64" height="64" />
@@ -134,8 +148,9 @@ export function DetailsDrawer({
               {localize(item.description, language)}
             </DrawerDescription>
             {item.code && (
-              <button
+              <Button
                 type="button"
+                variant="outline"
                 className="e6-sheet-code e6-key"
                 onClick={copy}
                 aria-label={`${t("copy")} ${item.code}`}
@@ -143,7 +158,7 @@ export function DetailsDrawer({
                 <span>{t("code")}</span>
                 <strong>{item.code}</strong>
                 <span>{t(copied ? "copied" : "copy")}</span>
-              </button>
+              </Button>
             )}
             {copyError && (
               <p role="status" className="e6-sheet-error">

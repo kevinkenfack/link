@@ -1,17 +1,11 @@
 import { useState, type MouseEvent } from "react";
 import { Link } from "@tanstack/react-router";
-import { Drawer, DrawerContent, DrawerTitle } from "@/components/ui/drawer";
+import { Drawer, DrawerContent, DrawerDescription, DrawerTitle } from "@/components/ui/drawer";
 import { content } from "@/data/content";
 import { profile } from "@/data/profile";
 import { DetailsDrawer } from "./details-drawer";
 import { SocialDock } from "./social-dock";
-import {
-  apps,
-  collaborations,
-  groupedCollaborations,
-  translate,
-  type Language,
-} from "./site-data";
+import { apps, collaborations, groupedCollaborations, translate, type Language } from "./site-data";
 import { useSite } from "./use-site";
 
 type Tile = {
@@ -120,17 +114,6 @@ export function LinksHome() {
       label: t("contactLabel"),
     },
   ];
-  const singleCollab = folderItems.length === 1 ? folderItems[0] : undefined;
-  if (singleCollab) {
-    afterChess.push({
-      id: "collabs",
-      name: singleCollab.name,
-      icon: singleCollab.icon,
-      href: singleCollab.links[0]?.url ?? "#",
-      sheet: `collab:${singleCollab.id}`,
-      sponsored: true,
-    });
-  }
   const nf = new Intl.NumberFormat(language === "fr" ? "fr-FR" : "en-US");
 
   return (
@@ -166,7 +149,9 @@ export function LinksHome() {
 
         <section className="e6-lock" aria-labelledby="name">
           <p className="e6-date">{date}</p>
-          <p className="e6-clock" aria-hidden="true">{time}</p>
+          <p className="e6-clock" aria-hidden="true">
+            {time}
+          </p>
           <p className="sr-only">{t("clockLabel", { time })}</p>
           <div className="e6-who">
             <span className="e6-avatar e6-pocket">
@@ -219,7 +204,7 @@ export function LinksHome() {
               <AppTile key={tile.id} tile={tile} onOpen={open} language={language} />
             ))}
 
-            {folderItems.length > 1 && (
+            {folderItems.length > 0 && (
               <button
                 type="button"
                 className="e6-app"
@@ -238,7 +223,9 @@ export function LinksHome() {
         </main>
 
         <footer className="e6-footer">
-          <Link to="/privacy" className="e6-privacy">{t("privacy")}</Link>
+          <Link to="/privacy" className="e6-privacy">
+            {t("privacy")}
+          </Link>
           <span aria-hidden="true">·</span>
           <a href={`mailto:${profile.email}`}>{profile.email}</a>
         </footer>
@@ -246,11 +233,12 @@ export function LinksHome() {
 
       <SocialDock language={language} />
 
-      <Drawer open={folderOpen} onOpenChange={setFolderOpen} swipeDirection="down">
+      <Drawer open={folderOpen} onOpenChange={setFolderOpen} direction="bottom">
         <DrawerContent className="e6-drawer">
           <div className="e6-drawer-scroll">
             <div className="e6-sheet-grip" aria-hidden="true" />
             <DrawerTitle className="e6-folder-title">{t("collabs")}</DrawerTitle>
+            <DrawerDescription className="sr-only">{t("collabsLabel")}</DrawerDescription>
             <div className="e6-folder-grid">
               {folderItems.map((collab) => (
                 <AppTile

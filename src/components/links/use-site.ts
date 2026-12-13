@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { content } from "@/data/content";
+import { getChessRatings } from "@/lib/chess-stats.functions";
 import { translate, type Language } from "./site-data";
 
 export function useSite() {
@@ -63,32 +64,16 @@ export function useSite() {
   }, [language]);
 
   useEffect(() => {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 6000);
-    fetch(`https://api.chess.com/pub/player/${content.chess.username}/stats`, {
-      signal: controller.signal,
-    })
-      .then((response) => {
-        if (!response.ok) throw new Error("Chess unavailable");
-        return response.json();
-      })
-      .then((data: Record<string, { last?: { rating?: number } }>) => {
-        const result: { mode: string; rating: number }[] = [];
-        for (const mode of ["rapid", "blitz", "bullet", "daily"]) {
-          const rating = data[`chess_${mode}`]?.last?.rating;
-          if (typeof rating === "number" && result.length < 2) {
-            result.push({ mode, rating });
-          }
-        }
-        if (!controller.signal.aborted) setRatings(result);
+    let active = true;
+    getChessRatings()
+      .then((result) => {
+        if (active) setRatings(result);
       })
       .catch(() => {
         // L'invitation reste affichée si les statistiques publiques sont indisponibles.
-      })
-      .finally(() => clearTimeout(timer));
+      });
     return () => {
-      controller.abort();
-      clearTimeout(timer);
+      active = false;
     };
   }, []);
 

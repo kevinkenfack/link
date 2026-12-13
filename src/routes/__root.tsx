@@ -83,12 +83,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Kevin Kenfack — Liens" },
       { name: "description", content: "Les apps, collabs et réseaux de Kevin Kenfack." },
-      { name: "author", content: "Lovable" },
+      { name: "author", content: "Kevin Kenfack" },
       { property: "og:title", content: "Kevin Kenfack — Liens" },
       { property: "og:description", content: "Les apps, collabs et réseaux de Kevin Kenfack." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:site", content: "@thekenfack" },
     ],
     links: [
       {
