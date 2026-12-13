@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Drawer,
-  DrawerClose,
   DrawerContent,
   DrawerDescription,
   DrawerTitle,
@@ -128,11 +127,6 @@ export function DetailsDrawer({
       <DrawerContent className="e6-drawer">
         {item && (
           <div className="e6-drawer-scroll">
-            <DrawerClose asChild>
-              <Button type="button" variant="secondary" size="sm" className="e6-sheet-close">
-                {t("close")}
-              </Button>
-            </DrawerClose>
             <div className="e6-sheet-head">
               <span className="e6-sheet-icon e6-pocket">
                 <img src={`/${item.icon}`} alt="" width="64" height="64" />

@@ -529,29 +529,11 @@ body {
   overflow-y: auto;
   overscroll-behavior: contain;
 }
-.e6-sheet-close {
-  position: absolute;
-  z-index: 1;
-  top: 8px;
-  right: 16px;
-  min-width: 44px;
-  min-height: 34px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--e6-pocket);
-  color: var(--e6-ink-2);
-  box-shadow: none;
-  font-size: 12px;
-}
-.e6-sheet-close:hover {
-  background: var(--e6-slab-lo);
-  color: var(--e6-ink);
-}
 .e6-sheet-head {
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 16px 72px 0 0;
+  padding: 16px 0 0;
 }
 .e6-sheet-icon {
   width: 68px;
