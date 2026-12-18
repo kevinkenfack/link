@@ -67,7 +67,7 @@ export function LinksHome() {
     setSheetOpen(true);
   }
 
-  const appTiles: Tile[] = ["travora", "voxylio", "tchope"].flatMap((id) => {
+  const appTiles: Tile[] = ["doodly", "mimo", "shadstart", "pictomiz"].flatMap((id) => {
     const item = apps[id];
     return item
       ? [{ id, name: item.name, icon: item.icon, href: item.links[0]?.url ?? "#", sheet: id }]

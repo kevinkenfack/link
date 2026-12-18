@@ -66,86 +66,51 @@ export const content = {
   ],
 
   apps: {
-    travora: {
-      name: "Travora",
-      icon: "assets/img/apps/travora.svg",
-      platforms: { fr: "Web, iOS et Android", en: "Web, iOS and Android" },
+    doodly: {
+      name: "Doodly",
+      icon: "assets/img/apps/doodly.png",
+      platforms: { fr: "Web", en: "Web" },
       description: {
-        fr: "Un guide pour les voyageurs : pour chaque destination, statut visa, budget réel, meilleures saisons et que faire. Gratuit et sans compte.",
-        en: "A guide for travellers: for every destination, visa status, real budget, best seasons and what to do. Free and account-free.",
+        fr: "Plus de 242 millions de combinaisons de traits possibles pour créer l’avatar parfait. Gratuit, à utiliser dans n’importe quelle app.",
+        en: "242M+ possible trait combos to create your perfect avatar. Free to use in any app.",
       },
       links: [
-        { kind: "site", url: "https://travora.lndev.me" },
-        { kind: "appStore", url: "https://apps.apple.com/app/id6788385328" },
-        {
-          kind: "googlePlay",
-          url: "https://play.google.com/store/apps/details?id=com.lndev.travora",
-        },
+        { kind: "site", url: "https://doodly-nine.vercel.app" },
+        { kind: "github", url: "https://github.com/kevinkenfack/doodly" },
       ],
     },
-    voxylio: {
-      name: "Voxylio",
-      icon: "assets/img/apps/voxylio.svg",
-      platforms: { fr: "Chrome, Edge et Firefox", en: "Chrome, Edge and Firefox" },
+    mimo: {
+      name: "Mimo",
+      icon: "assets/img/apps/mimo.png",
+      platforms: { fr: "Web et open source", en: "Web and open source" },
       description: {
-        fr: "Une extension qui double n’importe quelle vidéo sous-titrée dans ta langue, en direct, pendant que tu la regardes. Traduction en local, voix synthétique calée sur la lecture.",
-        en: "A browser extension that dubs any subtitled video into your language, live, while you watch. On-device translation, a synthetic voice in sync with playback.",
+        fr: "Un système d’avatars open source qui génère des personnages uniques et animés à partir de n’importe quelle chaîne de texte.",
+        en: "An open source avatar system that generates unique, animated characters from any string.",
       },
       links: [
-        { kind: "site", url: "https://voxylio.lndev.me" },
-        {
-          kind: "chrome",
-          url: "https://chromewebstore.google.com/detail/hahcpbcjfdanjncobfcdeidodfggggkp",
-        },
-        {
-          kind: "edge",
-          url: "https://microsoftedge.microsoft.com/addons/detail/voxylio-%E2%80%94-doublage-multil/nonohjcbhelhdjgejbadibgkjjfbkepj",
-        },
-        {
-          kind: "firefox",
-          url: "https://addons.mozilla.org/firefox/addon/voxylio-multilingual-dubbing/",
-        },
+        { kind: "site", url: "https://mimoid.fun" },
+        { kind: "github", url: "https://github.com/kevinkenfack/mimo" },
       ],
     },
-    tchope: {
-      name: "Tchopé",
-      icon: "assets/img/apps/tchope.webp",
-      platforms: { fr: "Web, iOS et Android", en: "Web, iOS and Android" },
+    shadstart: {
+      name: "Shadstart",
+      icon: "assets/img/apps/shadstart.png",
+      platforms: { fr: "Web", en: "Web" },
       description: {
-        fr: "Plus de 116 recettes camerounaises authentiques, classées par région et disponibles hors ligne.",
-        en: "More than 116 authentic Cameroonian recipes, organised by region and available offline.",
+        fr: "Un starter pour lancer plus vite des apps shadcn/ui, avec la configuration ennuyeuse déjà faite.",
+        en: "A starter to ship shadcn/ui apps faster, with the boring setup already done.",
       },
-      links: [
-        { kind: "site", url: "https://tchope.lndev.me" },
-        { kind: "appStore", url: "https://apps.apple.com/app/tchope/id6791111069" },
-        {
-          kind: "googlePlay",
-          url: "https://play.google.com/store/apps/details?id=com.lndev.tchope",
-        },
-        { kind: "github", url: "https://github.com/ln-dev7/tchope" },
-      ],
+      links: [{ kind: "site", url: "https://shadstart.kenfack.me" }],
     },
-    // Oddwink : masqué de la page le 1er déc. 2026 (tuile commentée dans index.html, Lysties à sa place).
-    oddwink: {
-      name: "Oddwink",
-      icon: "assets/img/apps/oddwink.png",
-      platforms: {
-        fr: "Web, iOS et Android (test fermé)",
-        en: "Web, iOS and Android (closed test)",
-      },
+    pictomiz: {
+      name: "Pictomiz",
+      icon: "assets/img/apps/pictomiz.png",
+      platforms: { fr: "Web", en: "Web" },
       description: {
-        fr: "Des jeux entre amis sur un téléphone partagé, en français et en anglais : L’Intrus, Mot Complice et d’autres jeux pour jouer ensemble.",
-        en: "Party games on one shared phone, in French and English: Odd One Out, Secret Helper and more games to play together.",
+        fr: "Crée un visuel de campagne, partage un lien ou un QR code, et laisse tes soutiens y ajouter leur photo pour le partager à leur tour.",
+        en: "Build a campaign visual, share one link or QR code, and let your supporters add their photo and share it with their own network.",
       },
-      links: [
-        { kind: "site", url: "https://oddwink.lndev.me" },
-        { kind: "appStore", url: "https://apps.apple.com/app/oddwink/id6830394695" },
-        {
-          kind: "googlePlay",
-          url: "https://play.google.com/apps/testing/com.lndev.oddwink",
-          label: { fr: "Google Play version test", en: "Google Play test version" },
-        },
-      ],
+      links: [{ kind: "site", url: "https://pictomiz.com" }],
     },
   },
 
