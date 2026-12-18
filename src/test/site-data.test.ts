@@ -4,7 +4,7 @@ import { collaborations, getSheetItem, networks } from "@/components/links/site-
 
 describe("Accueil", () => {
   it("pose chaque collaboration en tuile directe sur la grille", () => {
-    expect(collaborations.map((collab) => collab.id)).toEqual(["lysties", "saily"]);
+    expect(collaborations.map((collab) => collab.id)).toEqual(["saily"]);
     expect(collaborations.every((collab) => Boolean(collab.links[0]?.url))).toBe(true);
   });
 
@@ -18,6 +18,6 @@ describe("Accueil", () => {
   });
 
   it("garde le code promo Saily dans sa fiche", () => {
-    expect(getSheetItem("collab:saily", "fr")?.code).toBe("LNDEV");
+    expect(getSheetItem("collab:saily", "fr")?.code).toBe("2KDEV");
   });
 });
