@@ -1,28 +1,57 @@
-# link
+<p align="center">
+  <a href="https://links.kenfack.me">
+    <img src="public/favicon.svg" alt="Kevin Kenfack" width="80" height="80" />
+  </a>
+</p>
 
-Créé une page Bio link inspirer de ceci 
+<h3 align="center">links</h3>
 
-Je veut le même Design que ce dépôt même couleur bref identité met d'abord en place l'architecture les info du Bio link  c'est exactement @project:f70ca40a-46c9-48c6-8721-39507edc1375:"Remix of link-bio" 
+<p align="center"><em>One page for everything I make, and where to find me.</em></p>
 
-https://github.com/ahmedkhaleel2004/gitdiagram
+<p align="center">
+  <a href="https://links.kenfack.me">Live</a> ·
+  <a href="https://kenfack.me">Portfolio</a> ·
+  <a href="https://github.com/kevinkenfack">GitHub</a>
+</p>
 
-This project was built with [Lovable](https://lovable.dev).
+A small link-in-bio page for [Kevin Kenfack](https://kenfack.me). It shows my projects as app icons, a partner, my social networks and a contact card, in French and English, in light and dark.
 
-## Build with Lovable
+## Stack
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/ab1a10ea-ed93-4860-9b2d-44e703a2f72e).
+- [TanStack Start](https://tanstack.com/start) with React 19 and TypeScript
+- Tailwind CSS 4
+- Vite and Nitro, deployed on [Vercel](https://vercel.com)
+- Vitest for tests
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+## Edit the content
+
+Everything on the page comes from two files, so changing the page never means touching a component.
+
+| File                  | What it holds                                                      |
+| --------------------- | ------------------------------------------------------------------ |
+| `src/data/profile.ts` | Name, bio, city, portfolio link and social networks                |
+| `src/data/content.ts` | Apps, partners and the text of their sheets, in French and English |
+
+To add an app, add an entry to `apps` in `src/data/content.ts` and drop its square icon in `public/assets/img/apps/`.
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+bun install
+bun run dev
 ```
+
+| Command         | What it does         |
+| --------------- | -------------------- |
+| `bun run dev`   | Start the dev server |
+| `bun run build` | Build for production |
+| `bun run test`  | Run the tests        |
+| `bun run lint`  | Lint the code        |
+
+## Branding
+
+The favicon, the header logo and the share image live in `public/` (`favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `og.jpg`). The header logo is inline in `src/components/links/links-home.tsx`, so it follows the theme colour.
+
+## Lovable
+
+This project is also connected to [Lovable](https://lovable.dev). Commits pushed to `main` sync back to the Lovable editor, so avoid rewriting the published git history.
