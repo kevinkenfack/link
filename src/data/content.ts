@@ -19,7 +19,51 @@ export const content = {
   // comme une app. Pour en ajouter une, ajoute un objet ici (et son icône carrée dans
   // assets/img/apps/) ; rien d'autre à toucher. Le premier lien est le bouton principal.
   // Sa fiche reste une fiche de collab (« Collaboration commerciale »).
-  collabs: [],
+  collabs: [
+    {
+      id: "lysties",
+      name: "Lysties",
+      icon: "assets/img/apps/lysties.svg",
+      subtitle: { fr: "Collaboration commerciale", en: "Paid partnership" },
+      description: {
+        fr: "L’appli pour savoir où sortir au Cameroun : restos, cafés, lounges et balades à Douala et Yaoundé, avec les photos et les avis des gens qui y sont allés.",
+        en: "The app to find where to go out in Cameroon: restaurants, cafés, lounges and outings in Douala and Yaoundé, with photos and reviews from people who have been there.",
+      },
+      // Liens marqués « lndev » pour que Lysties voie les visiteurs venus de mes comptes : paramètres UTM sur le site,
+      // « referrer » sur Google Play (remonte dans la Play Console). L'App Store ne garde une source qu'avec le jeton
+      // fournisseur (pt) de Lysties : on ne l'a pas, d'où le « ct » seul (sans effet tant que pt manque).
+      links: [
+        {
+          kind: "site",
+          url: "https://lysties.com/?utm_source=lndev&utm_medium=link_in_bio&utm_campaign=lndev_collab&ref=lndev",
+          label: { fr: "Découvrir Lysties", en: "Discover Lysties" },
+        },
+        { kind: "appStore", url: "https://apps.apple.com/app/lysties/id6824955261?ct=lndev" },
+        {
+          kind: "googlePlay",
+          url: "https://play.google.com/store/apps/details?id=com.lysties.mobile&referrer=utm_source%3Dlndev%26utm_medium%3Dlink_in_bio%26utm_campaign%3Dlndev_collab",
+        },
+      ],
+    },
+    {
+      id: "saily",
+      name: "Saily",
+      icon: "assets/img/apps/saily.svg",
+      subtitle: { fr: "Collaboration commerciale", en: "Paid partnership" },
+      description: {
+        fr: "L’appli que j’utilise en voyage : une eSIM à installer avant de partir, pour avoir internet dès l’atterrissage, sans chercher de puce sur place. Avec mon code, 5 $ de réduction sur ton premier forfait.",
+        en: "The app I use when I travel: an eSIM you install before you leave, so you’re online as soon as you land, without hunting for a local SIM. With my code, $5 off your first plan.",
+      },
+      code: "LNDEV",
+      links: [
+        {
+          kind: "site",
+          url: "https://saily.com/creator/?coupon=lndev",
+          label: { fr: "Installer Saily", en: "Get Saily" },
+        },
+      ],
+    },
+  ],
 
   apps: {
     doodly: {
