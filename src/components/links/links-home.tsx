@@ -88,24 +88,28 @@ export function LinksHome() {
       })),
   );
 
-  const beforeNetworks: Tile[] = profile.portfolio
-    ? [
-        {
-          id: "portfolio",
-          name: "Portfolio",
-          icon: "assets/img/apps/portfolio.svg",
-          href: profile.portfolio,
-        },
-      ]
-    : [];
-
-  const afterNetworks: Tile[] = [
+  // Portfolio et GitHub passent avant « Mes réseaux » : avec une icône de moins qu'avant (Saily),
+  // le dossier garde ainsi sa place à droite, sur les deux rangées du bas.
+  const beforeNetworks: Tile[] = [
+    ...(profile.portfolio
+      ? [
+          {
+            id: "portfolio",
+            name: "Portfolio",
+            icon: "assets/img/apps/portfolio.svg",
+            href: profile.portfolio,
+          },
+        ]
+      : []),
     {
       id: "github",
       name: "GitHub",
       icon: "assets/img/apps/github.svg",
       href: `https://github.com/${profile.github}`,
     },
+  ];
+
+  const afterNetworks: Tile[] = [
     {
       id: "contact",
       name: "Contact",
