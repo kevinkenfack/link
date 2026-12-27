@@ -27,7 +27,7 @@ export type PaletteConfig = {
  * Valeurs possibles :
  * "sand-emerald" | "stone-coral" | "graphite" | "alu-lime" | "paper-cobalt" | "lavender"
  */
-export const DEFAULT_PALETTE: PaletteId = "sand-emerald";
+export const DEFAULT_PALETTE: PaletteId = "graphite";
 
 export const palettes: Record<PaletteId, PaletteConfig> = {
   "sand-emerald": {
