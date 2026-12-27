@@ -12,6 +12,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import { ThemeProvider, themeBootstrap } from "@/components/links/theme";
+import { DEFAULT_PALETTE, defaultPaletteConfig } from "@/data/theme";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -84,7 +85,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { name: "theme-color", content: "#e0cef8" },
+      { name: "theme-color", content: defaultPaletteConfig.themeColor.light },
       { title: "Kevin Kenfack — Liens" },
       { name: "description", content: "Les apps, collabs et réseaux de Kevin Kenfack." },
       { name: "author", content: "Kevin Kenfack" },
@@ -117,7 +118,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="fr" suppressHydrationWarning>
+    <html lang="fr" data-palette={DEFAULT_PALETTE} suppressHydrationWarning>
       <head>
         <HeadContent />
         <ScriptOnce>{themeBootstrap}</ScriptOnce>

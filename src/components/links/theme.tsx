@@ -1,15 +1,21 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
+import { DEFAULT_PALETTE, defaultPaletteConfig, getThemeColor } from "@/data/theme";
 import { translate, type Language } from "./site-data";
 
 const ThemeContext = createContext({ dark: false, toggle: () => {} });
 
-// Runs before hydration; no storage or account is needed for appearance.
-export const themeBootstrap = `document.documentElement.classList.toggle('dark',window.matchMedia('(prefers-color-scheme: dark)').matches);`;
+// Runs before hydration; applies the configured palette, system dark mode and browser theme-color.
+// No storage or account is needed for appearance.
+export const themeBootstrap = `(()=>{const d=window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.palette=${JSON.stringify(DEFAULT_PALETTE)};document.documentElement.classList.toggle('dark',d);document.querySelector('meta[name="theme-color"]')?.setAttribute('content',d?${JSON.stringify(defaultPaletteConfig.themeColor.dark)}:${JSON.stringify(defaultPaletteConfig.themeColor.light)});})();`;
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [dark, setDark] = useState(false);
   const [manual, setManual] = useState(false);
+
+  useEffect(() => {
+    document.documentElement.dataset.palette = DEFAULT_PALETTE;
+  }, []);
 
   useEffect(() => {
     const preference = window.matchMedia("(prefers-color-scheme: dark)");
@@ -26,7 +32,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute("content", dark ? "#0d0a12" : "#e0cef8");
+      ?.setAttribute("content", getThemeColor(dark));
   }, [dark]);
 
   function toggle() {

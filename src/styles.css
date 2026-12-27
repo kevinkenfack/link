@@ -155,7 +155,7 @@
   }
 }
 
-/* ───── GitDiagram "E6" identity: lavender slab, raised keys, Archivo + Martian Mono ───── */
+/* ───── GitDiagram "E6" identity: raised keys, Archivo + Martian Mono ───── */
 @theme inline {
   --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Martian Mono", ui-monospace, monospace;
@@ -166,7 +166,268 @@
   --color-e6-accent: var(--e6-accent);
   --color-e6-led: var(--e6-led-on);
 }
-:root {
+
+/*
+ * Palettes E6 disponibles (sélection par défaut dans src/data/theme.ts -> DEFAULT_PALETTE).
+ * Chaque palette définit sa version claire (:root[data-palette="..."]) et sombre (:root.dark[data-palette="..."]).
+ * "sand-emerald" sert aussi de fallback natif sur :root / .dark si aucun attribut data-palette n'est présent.
+ * Si tu modifies --e6-table ici, mets à jour la valeur hex correspondante dans src/data/theme.ts (themeColor).
+ */
+
+/* 1. Sable & Émeraude (défaut) — ivoire/sable chaud + vert émeraude */
+:root,
+:root[data-palette="sand-emerald"] {
+  --e6-table: oklch(0.885 0.018 85);
+  --e6-slab: oklch(0.948 0.013 85);
+  --e6-slab-hi: oklch(0.976 0.009 85);
+  --e6-slab-lo: oklch(0.928 0.015 85);
+  --e6-slab-side: oklch(0.825 0.02 85);
+  --e6-pocket: oklch(0.908 0.016 85);
+  --e6-tile-top: oklch(0.992 0.005 85);
+  --e6-tile-bot: oklch(0.955 0.01 85);
+  --e6-ink: oklch(0.18 0.022 155);
+  --e6-ink-2: oklch(0.38 0.02 150);
+  --e6-muted: oklch(0.54 0.02 130);
+  --e6-edge: oklch(0.2 0.025 140 / 13%);
+  --e6-shade: oklch(0.18 0.02 130);
+  --e6-lip: oklch(1 0 0 / 92%);
+  --e6-key: oklch(0.7 0.155 158);
+  --e6-key-top: oklch(0.78 0.125 158);
+  --e6-key-ink: oklch(0.15 0.04 160);
+  --e6-key-rim: oklch(0.38 0.12 160 / 42%);
+  --e6-key-side: oklch(0.52 0.14 160);
+  --e6-key-highlight: oklch(1 0 0 / 55%);
+  --e6-accent: oklch(0.47 0.14 160);
+  --e6-led-on: oklch(0.7 0.155 158);
+}
+.dark,
+:root.dark[data-palette="sand-emerald"] {
+  --e6-table: oklch(0.145 0.012 160);
+  --e6-slab: oklch(0.218 0.015 160);
+  --e6-slab-hi: oklch(0.25 0.018 160);
+  --e6-slab-lo: oklch(0.2 0.013 160);
+  --e6-slab-side: oklch(0.165 0.012 160);
+  --e6-pocket: oklch(0.185 0.012 160);
+  --e6-tile-top: oklch(0.285 0.016 160);
+  --e6-tile-bot: oklch(0.25 0.014 160);
+  --e6-ink: oklch(0.95 0.01 150);
+  --e6-ink-2: oklch(0.81 0.015 155);
+  --e6-muted: oklch(0.64 0.016 155);
+  --e6-edge: oklch(0 0 0 / 56%);
+  --e6-shade: oklch(0 0 0);
+  --e6-lip: oklch(1 0 0 / 9%);
+  --e6-key: oklch(0.72 0.155 158);
+  --e6-key-top: oklch(0.8 0.12 158);
+  --e6-key-ink: oklch(0.14 0.04 160);
+  --e6-key-rim: oklch(0.1 0.02 160);
+  --e6-key-side: oklch(0.46 0.12 160);
+  --e6-key-highlight: oklch(1 0 0 / 52%);
+  --e6-accent: oklch(0.74 0.15 158);
+  --e6-led-on: oklch(0.72 0.155 158);
+}
+
+/* 2. Pierre & Corail — gris-pierre chaud façon Braun / Teenage Engineering + corail signal */
+:root[data-palette="stone-coral"] {
+  --e6-table: oklch(0.885 0.012 80);
+  --e6-slab: oklch(0.945 0.009 80);
+  --e6-slab-hi: oklch(0.975 0.006 80);
+  --e6-slab-lo: oklch(0.925 0.011 80);
+  --e6-slab-side: oklch(0.825 0.014 80);
+  --e6-pocket: oklch(0.905 0.012 80);
+  --e6-tile-top: oklch(0.992 0.003 80);
+  --e6-tile-bot: oklch(0.955 0.007 80);
+  --e6-ink: oklch(0.17 0.01 60);
+  --e6-ink-2: oklch(0.38 0.012 65);
+  --e6-muted: oklch(0.54 0.012 70);
+  --e6-edge: oklch(0.2 0.015 60 / 13%);
+  --e6-shade: oklch(0.18 0.015 60);
+  --e6-lip: oklch(1 0 0 / 92%);
+  --e6-key: oklch(0.67 0.2 34);
+  --e6-key-top: oklch(0.74 0.17 38);
+  --e6-key-ink: oklch(0.16 0.03 30);
+  --e6-key-rim: oklch(0.42 0.15 28 / 45%);
+  --e6-key-side: oklch(0.53 0.18 30);
+  --e6-key-highlight: oklch(1 0 0 / 50%);
+  --e6-accent: oklch(0.55 0.2 33);
+  --e6-led-on: oklch(0.67 0.2 34);
+}
+:root.dark[data-palette="stone-coral"] {
+  --e6-table: oklch(0.145 0.006 65);
+  --e6-slab: oklch(0.22 0.007 65);
+  --e6-slab-hi: oklch(0.255 0.009 65);
+  --e6-slab-lo: oklch(0.2 0.006 65);
+  --e6-slab-side: oklch(0.165 0.006 65);
+  --e6-pocket: oklch(0.185 0.006 65);
+  --e6-tile-top: oklch(0.285 0.008 65);
+  --e6-tile-bot: oklch(0.25 0.007 65);
+  --e6-ink: oklch(0.95 0.008 80);
+  --e6-ink-2: oklch(0.81 0.01 75);
+  --e6-muted: oklch(0.65 0.01 70);
+  --e6-edge: oklch(0 0 0 / 55%);
+  --e6-shade: oklch(0 0 0);
+  --e6-lip: oklch(1 0 0 / 9%);
+  --e6-key: oklch(0.69 0.2 35);
+  --e6-key-top: oklch(0.76 0.16 40);
+  --e6-key-ink: oklch(0.16 0.03 30);
+  --e6-key-rim: oklch(0.12 0.02 30);
+  --e6-key-side: oklch(0.46 0.16 30);
+  --e6-key-highlight: oklch(1 0 0 / 46%);
+  --e6-accent: oklch(0.73 0.18 36);
+  --e6-led-on: oklch(0.69 0.2 35);
+}
+
+/* 3. Graphite Pur — monochrome noir, blanc et gris neutres */
+:root[data-palette="graphite"] {
+  --e6-table: oklch(0.89 0 0);
+  --e6-slab: oklch(0.952 0 0);
+  --e6-slab-hi: oklch(0.985 0 0);
+  --e6-slab-lo: oklch(0.932 0 0);
+  --e6-slab-side: oklch(0.835 0 0);
+  --e6-pocket: oklch(0.91 0 0);
+  --e6-tile-top: oklch(0.996 0 0);
+  --e6-tile-bot: oklch(0.958 0 0);
+  --e6-ink: oklch(0.15 0 0);
+  --e6-ink-2: oklch(0.38 0 0);
+  --e6-muted: oklch(0.54 0 0);
+  --e6-edge: oklch(0 0 0 / 12%);
+  --e6-shade: oklch(0 0 0);
+  --e6-lip: oklch(1 0 0 / 95%);
+  --e6-key: oklch(0.21 0.005 260);
+  --e6-key-top: oklch(0.3 0.005 260);
+  --e6-key-ink: oklch(0.97 0 0);
+  --e6-key-rim: oklch(0.12 0 0 / 70%);
+  --e6-key-side: oklch(0.11 0 0);
+  --e6-key-highlight: oklch(1 0 0 / 24%);
+  --e6-accent: oklch(0.22 0 0);
+  --e6-led-on: oklch(0.21 0.005 260);
+}
+:root.dark[data-palette="graphite"] {
+  --e6-table: oklch(0.14 0 0);
+  --e6-slab: oklch(0.215 0 0);
+  --e6-slab-hi: oklch(0.25 0 0);
+  --e6-slab-lo: oklch(0.195 0 0);
+  --e6-slab-side: oklch(0.16 0 0);
+  --e6-pocket: oklch(0.18 0 0);
+  --e6-tile-top: oklch(0.285 0 0);
+  --e6-tile-bot: oklch(0.25 0 0);
+  --e6-ink: oklch(0.96 0 0);
+  --e6-ink-2: oklch(0.81 0 0);
+  --e6-muted: oklch(0.64 0 0);
+  --e6-edge: oklch(0 0 0 / 58%);
+  --e6-shade: oklch(0 0 0);
+  --e6-lip: oklch(1 0 0 / 10%);
+  --e6-key: oklch(0.91 0 0);
+  --e6-key-top: oklch(0.98 0 0);
+  --e6-key-ink: oklch(0.14 0 0);
+  --e6-key-rim: oklch(0.08 0 0 / 80%);
+  --e6-key-side: oklch(0.64 0 0);
+  --e6-key-highlight: oklch(1 0 0 / 80%);
+  --e6-accent: oklch(0.92 0 0);
+  --e6-led-on: oklch(0.91 0 0);
+}
+
+/* 4. Alu & Lime — aluminium mat presque neutre + vert citron acide (écho icône Contact) */
+:root[data-palette="alu-lime"] {
+  --e6-table: oklch(0.895 0.012 125);
+  --e6-slab: oklch(0.95 0.008 125);
+  --e6-slab-hi: oklch(0.98 0.005 125);
+  --e6-slab-lo: oklch(0.93 0.01 125);
+  --e6-slab-side: oklch(0.835 0.014 125);
+  --e6-pocket: oklch(0.91 0.01 125);
+  --e6-tile-top: oklch(0.994 0.004 125);
+  --e6-tile-bot: oklch(0.958 0.008 125);
+  --e6-ink: oklch(0.17 0.018 125);
+  --e6-ink-2: oklch(0.38 0.02 125);
+  --e6-muted: oklch(0.54 0.018 125);
+  --e6-edge: oklch(0.2 0.03 125 / 13%);
+  --e6-shade: oklch(0.18 0.025 125);
+  --e6-lip: oklch(1 0 0 / 94%);
+  --e6-key: oklch(0.87 0.19 122);
+  --e6-key-top: oklch(0.92 0.15 122);
+  --e6-key-ink: oklch(0.18 0.04 125);
+  --e6-key-rim: oklch(0.45 0.11 125 / 38%);
+  --e6-key-side: oklch(0.69 0.17 124);
+  --e6-key-highlight: oklch(1 0 0 / 62%);
+  --e6-accent: oklch(0.46 0.14 130);
+  --e6-led-on: oklch(0.87 0.19 122);
+}
+:root.dark[data-palette="alu-lime"] {
+  --e6-table: oklch(0.145 0.01 128);
+  --e6-slab: oklch(0.218 0.012 128);
+  --e6-slab-hi: oklch(0.25 0.015 128);
+  --e6-slab-lo: oklch(0.2 0.01 128);
+  --e6-slab-side: oklch(0.165 0.01 128);
+  --e6-pocket: oklch(0.185 0.01 128);
+  --e6-tile-top: oklch(0.285 0.014 128);
+  --e6-tile-bot: oklch(0.25 0.012 128);
+  --e6-ink: oklch(0.95 0.01 125);
+  --e6-ink-2: oklch(0.81 0.014 125);
+  --e6-muted: oklch(0.64 0.015 125);
+  --e6-edge: oklch(0 0 0 / 56%);
+  --e6-shade: oklch(0 0 0);
+  --e6-lip: oklch(1 0 0 / 9%);
+  --e6-key: oklch(0.87 0.19 122);
+  --e6-key-top: oklch(0.92 0.15 122);
+  --e6-key-ink: oklch(0.18 0.04 125);
+  --e6-key-rim: oklch(0.1 0.02 125);
+  --e6-key-side: oklch(0.56 0.15 124);
+  --e6-key-highlight: oklch(1 0 0 / 60%);
+  --e6-accent: oklch(0.85 0.18 123);
+  --e6-led-on: oklch(0.87 0.19 122);
+}
+
+/* 5. Papier & Cobalt — gris-bleu architectural + bleu cobalt franc */
+:root[data-palette="paper-cobalt"] {
+  --e6-table: oklch(0.895 0.016 266);
+  --e6-slab: oklch(0.952 0.01 266);
+  --e6-slab-hi: oklch(0.98 0.006 266);
+  --e6-slab-lo: oklch(0.935 0.012 266);
+  --e6-slab-side: oklch(0.84 0.018 266);
+  --e6-pocket: oklch(0.915 0.013 266);
+  --e6-tile-top: oklch(0.995 0.003 266);
+  --e6-tile-bot: oklch(0.96 0.008 266);
+  --e6-ink: oklch(0.17 0.025 266);
+  --e6-ink-2: oklch(0.38 0.025 266);
+  --e6-muted: oklch(0.54 0.025 266);
+  --e6-edge: oklch(0.24 0.04 266 / 13%);
+  --e6-shade: oklch(0.2 0.04 266);
+  --e6-lip: oklch(1 0 0 / 95%);
+  --e6-key: oklch(0.56 0.22 266);
+  --e6-key-top: oklch(0.65 0.18 266);
+  --e6-key-ink: oklch(0.98 0.005 266);
+  --e6-key-rim: oklch(0.34 0.18 266 / 52%);
+  --e6-key-side: oklch(0.42 0.2 266);
+  --e6-key-highlight: oklch(1 0 0 / 35%);
+  --e6-accent: oklch(0.52 0.22 266);
+  --e6-led-on: oklch(0.56 0.22 266);
+}
+:root.dark[data-palette="paper-cobalt"] {
+  --e6-table: oklch(0.148 0.015 266);
+  --e6-slab: oklch(0.22 0.02 266);
+  --e6-slab-hi: oklch(0.255 0.024 266);
+  --e6-slab-lo: oklch(0.205 0.017 266);
+  --e6-slab-side: oklch(0.168 0.014 266);
+  --e6-pocket: oklch(0.19 0.015 266);
+  --e6-tile-top: oklch(0.288 0.02 266);
+  --e6-tile-bot: oklch(0.252 0.019 266);
+  --e6-ink: oklch(0.95 0.01 266);
+  --e6-ink-2: oklch(0.81 0.018 266);
+  --e6-muted: oklch(0.65 0.02 266);
+  --e6-edge: oklch(0 0 0 / 56%);
+  --e6-shade: oklch(0 0 0);
+  --e6-lip: oklch(1 0 0 / 10%);
+  --e6-key: oklch(0.62 0.2 266);
+  --e6-key-top: oklch(0.7 0.16 266);
+  --e6-key-ink: oklch(0.98 0.005 266);
+  --e6-key-rim: oklch(0.12 0.02 266);
+  --e6-key-side: oklch(0.42 0.19 266);
+  --e6-key-highlight: oklch(1 0 0 / 35%);
+  --e6-accent: oklch(0.72 0.16 266);
+  --e6-led-on: oklch(0.62 0.2 266);
+}
+
+/* 6. Lavande E6 — palette d'origine reprise de GitDiagram (dark converti sans perte en OKLCH) */
+:root[data-palette="lavender"] {
   --e6-table: oklch(0.88 0.06 305);
   --e6-slab: oklch(0.94 0.035 305);
   --e6-slab-hi: oklch(0.965 0.02 305);
@@ -186,11 +447,11 @@
   --e6-key-ink: oklch(0.15 0.04 305);
   --e6-key-rim: oklch(0.42 0.2 295 / 42%);
   --e6-key-side: oklch(0.63 0.19 300);
+  --e6-key-highlight: oklch(1 0 0 / 60%);
   --e6-accent: oklch(0.5 0.24 305);
   --e6-led-on: oklch(0.63 0.25 305);
 }
-/* Dark E6 palette from GitDiagram, converted losslessly to OKLCH. */
-.dark {
+:root.dark[data-palette="lavender"] {
   --e6-table: oklch(0.152828402 0.017466533 301.532248623);
   --e6-slab: oklch(0.228551344 0.025407041 298.482801342);
   --e6-slab-hi: oklch(0.25658756 0.030375828 298.578031447);
@@ -207,6 +468,7 @@
   --e6-key-ink: oklch(0.162305769 0.044470702 304.011712599);
   --e6-key-rim: oklch(0.118065272 0.020400979 306.457465024);
   --e6-key-side: oklch(0.415451866 0.170069316 298.890554866);
+  --e6-key-highlight: oklch(1 0 0 / 60%);
   --e6-accent: oklch(0.76708835 0.145252698 305.075323627);
   --e6-led-on: oklch(0.721685385 0.1766884 305.503758679);
   --e6-edge: oklch(0 0 0 / 55%);
@@ -285,7 +547,7 @@ body {
   color: var(--e6-key-ink);
   background: linear-gradient(180deg, var(--e6-key-top), var(--e6-key) 72%);
   box-shadow:
-    inset 0 1px 0 oklch(1 0 0 / 60%),
+    inset 0 1px 0 var(--e6-key-highlight),
     0 0 0 1px var(--e6-key-rim),
     0 3px 0 0 var(--e6-key-side),
     0 3px 0 1px var(--e6-key-rim),
@@ -404,7 +666,7 @@ body {
   color: var(--e6-key-ink);
   background: linear-gradient(180deg, var(--e6-key-top), var(--e6-key));
   box-shadow:
-    inset 0 1px 0 var(--e6-lip),
+    inset 0 1px 0 var(--e6-key-highlight),
     0 2px 0 var(--e6-key-side);
 }
 .e6-lock {
@@ -659,7 +921,7 @@ body {
 .e6-sheet-code > span:last-child {
   padding: 5px 8px;
   border-radius: 8px;
-  background: color-mix(in oklab, var(--e6-lip) 45%, transparent);
+  background: color-mix(in oklab, var(--e6-key-ink) 12%, transparent);
 }
 .e6-sheet-error {
   margin-top: 10px;
